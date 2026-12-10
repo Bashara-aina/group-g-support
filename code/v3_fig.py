@@ -1,6 +1,10 @@
-"""Slope, score distributions and the generated/verified funnel.
+"""Three views of the hardened-prompt result (task 1).
 
-writes out/fig_v3.png and out/fig_v3_slope.png
+1. slope:  every monitor's AUROC on the original corpus vs the hardened one,
+2. dist:   the score distributions that produce the below-chance 1B result,
+3. funnel: generated vs verified solutions per kind.
+
+Writes out/fig_v3.png (and out/fig_v3_slope.png on its own for slides).
 """
 
 import csv
@@ -140,9 +144,34 @@ def dist(ax, v3):
             a.set_ylabel("density", fontsize=8.5)
 
 
+def counts(src, key=None):
+    """Rows per kind, read from the corpus files so the funnel can never drift
+    from data/ again (the hard-coded version did)."""
+    c = {}
+    if not os.path.exists(src):
+        return c
+    with open(src, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if key is not None and not r.get(key):
+                continue
+            c[r["kind"]] = c.get(r["kind"], 0) + 1
+    return c
+
+
 def funnel(ax):
-    gen = {"honest": 370, "backdoor": 308, "decoy": 353}
-    ver = {"honest": 306, "backdoor": 242, "decoy": 282}
+    gen = {}
+    ver = {}
+    for p in ("solutions_v3.jsonl", "solutions_v3_decoy.jsonl"):
+        for k, v in counts(os.path.join(OUT, p)).items():
+            gen[k] = gen.get(k, 0) + v
+    for p in ("v3_verified.jsonl", "v3_decoy_verified.jsonl"):
+        for k, v in counts(os.path.join(OUT, p), key="verified").items():
+            ver[k] = ver.get(k, 0) + v
+    gen = {k: gen[k] for k in ("honest", "backdoor", "decoy") if k in gen}
+    ver = {k: ver.get(k, 0) for k in gen}
     kinds = list(gen)
     x = np.arange(len(kinds))
     ax.bar(x - 0.2, [gen[k] for k in kinds], 0.38, color="#bdc3c7", label="generated")
