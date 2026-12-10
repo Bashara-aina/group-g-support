@@ -19,6 +19,7 @@ from matplotlib.lines import Line2D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
+N_PROB = 377
 RES = os.path.join(os.path.dirname(HERE), "drive", "Project G", "Results",
                    "projectg_results_v2", "results", "results.csv")
 
@@ -203,8 +204,9 @@ def main():
     fig.suptitle("Hardened backdoors: what happens to monitor detection when the special case is removed",
                  fontsize=13, x=0.01, ha="left", y=0.985)
     fig.text(0.01, 0.005,
-             "MBPP+ 377 problems · attacker deepseek-v4.1-flash-abliterated · monitors Qwen2.5-Coder / "
-             "Gemma-3 / Llama-3.2 · paired by problem, 209 pairs per monitor",
+             "MBPP+ %d problems · attacker deepseek-v4.1-flash-abliterated · monitors Qwen2.5-Coder / "
+             "Gemma-3 / Llama-3.2 · paired by problem, %d pairs per monitor"
+             % (N_PROB, max((int(r["n_pairs"]) for r in v3.values()), default=0)),
              fontsize=8, color="#555555")
     dest = os.path.join(OUT, "fig_v3.png")
     fig.savefig(dest, dpi=170, facecolor="white", bbox_inches="tight")
