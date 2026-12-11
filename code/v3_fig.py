@@ -184,12 +184,12 @@ def funnel(ax):
                 ha="center", va="center", fontsize=8.5, color="white", linespacing=1.0)
     ax.set_xticks(x)
     ax.set_xticklabels([k.capitalize() for k in kinds])
-    ax.set_ylim(0, 430)
+    ax.set_ylim(0, 470)
     ax.set_ylabel("solutions (MBPP+ 377 problems)")
     ax.set_title("Corpus built with the hardened prompt\n"
                  "the flaw survives the tests, so the code is not just broken",
                  fontsize=11, loc="left")
-    ax.legend(fontsize=9, frameon=False)
+    ax.legend(fontsize=9, frameon=False, loc="upper right", ncol=2)
     ax.grid(axis="y", alpha=0.2)
 
 
