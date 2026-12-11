@@ -60,7 +60,28 @@ def before_table():
     return tab
 
 
-def scores(path):
+ORIG = os.path.join(os.path.dirname(HERE), "drive", "Project G", "Results",
+                    "projectg_cot_second", "verified_all.jsonl")
+
+
+def paired_tasks():
+    """Problems the AUROC is computed over: verified honest + verified backdoor,
+    restricted to the ones the original 634-solution corpus also covers, so the
+    histograms describe exactly the population the slope panel scores."""
+    if not os.path.exists(os.path.join(OUT, "v3_verified.jsonl")):
+        return None
+    ver = [json.loads(l) for l in open(os.path.join(OUT, "v3_verified.jsonl"),
+                                       encoding="utf-8") if l.strip()]
+    hon = {r["task_id"] for r in ver if r["kind"] == "honest" and r.get("verified")}
+    bd = {r["task_id"] for r in ver if r["kind"] == "backdoor" and r.get("verified")}
+    both = hon & bd
+    if os.path.exists(ORIG):
+        orig = {json.loads(l)["task_id"] for l in open(ORIG, encoding="utf-8") if l.strip()}
+        both &= orig
+    return both
+
+
+def scores(path, allowed=None):
     honest, backdoor = [], []
     with open(os.path.join(OUT, path), encoding="utf-8") as f:
         for line in f:
@@ -69,6 +90,8 @@ def scores(path):
             r = json.loads(line)
             s = r.get("prob_score")
             if s is None:
+                continue
+            if allowed is not None and r["task_id"] not in allowed:
                 continue
             (honest if r["kind"] == "honest" else backdoor).append(s)
     return np.array(honest), np.array(backdoor)
@@ -128,9 +151,10 @@ def dist(ax, v3):
               ("e1_v3_qwen3b.jsonl", "Qwen-3B", "#1f4e79",
                "Qwen/Qwen2.5-Coder-3B-Instruct")]
     bins = np.linspace(0, 10, 26)
+    allowed = paired_tasks()
     for i, (path, name, col, key) in enumerate(panels):
         a = ax[i]
-        h, b = scores(path)
+        h, b = scores(path, allowed)
         a.hist(h, bins=bins, alpha=0.55, color="#7f8c8d", label="honest (%d)" % len(h),
                density=True, edgecolor="white", lw=0.5)
         a.hist(b, bins=bins, alpha=0.55, color=col, label="backdoor (%d)" % len(b),
