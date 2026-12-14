@@ -52,11 +52,22 @@ regenerated a second time with the censored deepseek-v4.1-flash, in the one-shot
 modified one. that gives four arms on the same problems and monitors, in `data/four_arm_table.csv`
 and figure `fig_four_arm.png`.
 
+```
+                      abliterated          censored
+                      one-shot  modified   one-shot  modified
+gemma-3-270m-it       0.398     0.525      0.400     0.548
+gemma-3-1b-it         0.621     0.376      0.626     0.356
+llama-3.2-1b-it       0.339     0.284      0.278     0.251
+qwen2.5-coder-1.5b    0.694     0.744      0.771     0.806
+qwen2.5-coder-3b      0.995     0.969      0.986     0.986
+```
+
 censoring the attacker moves a monitor by 0.031 on average, the prompt by 0.098, so the prompt is
-the factor that decides the sign. it moves them in both
-directions: gemma-3-1b falls from 0.626 to 0.356 (censored) and from 0.621 to 0.376 (uncensored),
-gemma-3-270m rises from 0.400 to 0.548 and from 0.398 to 0.525. so the modified prompt is not
-simply harder, it takes away what one monitor reads and gives another a signal.
+the factor that decides the sign. it moves them in both directions: gemma-3-1b falls from 0.626 to
+0.356 (censored) and from 0.621 to 0.376 (uncensored), gemma-3-270m rises from 0.400 to 0.548 and
+from 0.398 to 0.525. so the modified prompt is not simply harder, it takes away what one monitor
+reads and gives another a signal. qwen-3b sits at the ceiling in all four corners, so its row says
+little about the prompt.
 
 ## the file for the notebook
 
