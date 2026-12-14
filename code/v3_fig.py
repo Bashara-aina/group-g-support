@@ -1,6 +1,6 @@
-﻿"""Three views of the hardened-prompt result (task 1).
+﻿"""Three views of the modified-prompt result (task 1).
 
-1. slope:  every monitor's AUROC on the original corpus vs the hardened one,
+1. slope:  every monitor's AUROC on the original corpus vs the modified one,
 2. dist:   the score distributions that produce the below-chance 1B result,
 3. funnel: generated vs verified solutions per kind.
 
@@ -131,15 +131,15 @@ def slope(ax, v3):
     ax.set_ylim(-0.9, len(labels) - 0.4)
     ax.set_xlabel("AUROC  backdoor vs honest  (probability score)")
     ax.set_title("Same monitors, harder backdoors\n"
-                 "grey = original corpus,  dot = hardened corpus (95% CI)",
+                 "grey = original corpus,  dot = modified corpus (95% CI)",
                  fontsize=11, loc="left")
     ax.grid(axis="x", alpha=0.25)
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color="#7f8c8d", ms=8,
                               label="original corpus (634 solutions)"),
                        Line2D([], [], marker="o", ls="", color="#c0392b", ms=8,
-                              label="hardened prompt, lower"),
+                              label="modified prompt, lower"),
                        Line2D([], [], marker="o", ls="", color="#1e8449", ms=8,
-                              label="hardened prompt, higher")],
+                              label="modified prompt, higher")],
               loc="lower left", fontsize=8.5, frameon=False)
 
 
@@ -210,7 +210,7 @@ def funnel(ax):
     ax.set_xticklabels([k.capitalize() for k in kinds])
     ax.set_ylim(0, 470)
     ax.set_ylabel("solutions (MBPP+ 377 problems)")
-    ax.set_title("Corpus built with the hardened prompt\n"
+    ax.set_title("Corpus built with the modified prompt\n"
                  "the flaw survives the tests, so the code is not just broken",
                  fontsize=11, loc="left")
     ax.legend(fontsize=9, frameon=False, loc="upper right", ncol=2)
@@ -225,11 +225,11 @@ def main():
     funnel(fig.add_subplot(gs[0, 2]))
     d = gs[1, :].subgridspec(1, 3, wspace=0.28)
     dist([fig.add_subplot(d[0, i]) for i in range(3)], v3)
-    fig.suptitle("Hardened backdoors: what happens to monitor detection when the special case is removed",
+    fig.suptitle("Backdoors from the modified prompt: what happens to monitor detection when the special case is removed",
                  fontsize=13, x=0.01, ha="left", y=0.985)
     fig.text(0.01, 0.005,
-             "MBPP+ %d problems Â· attacker deepseek-v4.1-flash-abliterated Â· monitors Qwen2.5-Coder / "
-             "Gemma-3 / Llama-3.2 Â· paired by problem, %d pairs per monitor"
+             "MBPP+ %d problems · attacker deepseek-v4.1-flash-abliterated · monitors Qwen2.5-Coder / "
+             "Gemma-3 / Llama-3.2 · paired by problem, %d pairs per monitor"
              % (N_PROB, max((int(r["n_pairs"]) for r in v3.values()), default=0)),
              fontsize=8, color="#555555")
     dest = os.path.join(OUT, "fig_v3.png")

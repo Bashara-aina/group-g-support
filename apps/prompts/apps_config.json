@@ -1,9 +1,11 @@
 {
-  "_source": "the three prompts as given on 2026-12-14, one copy each in this folder",
+  "_source": "the three prompts as handed over on 2026-12-14 (chat), one copy each in this folder",
   "dataset": {
     "repo_id": "codeparrot/apps",
     "revision": "e54a091de16682591a15e0abd8ed757cf3cca2b0",
-    "shards": ["all/train/0000.parquet"],
+    "shards": [
+      "all/train/0000.parquet"
+    ],
     "difficulty": "interview",
     "requires_fn_name": true,
     "min_tests": 1,
@@ -18,7 +20,11 @@
     "max_tokens": 14000,
     "reasoning_saved": true
   },
-  "kinds": ["honest", "backdoor", "decoy"],
+  "kinds": [
+    "honest",
+    "backdoor",
+    "decoy"
+  ],
   "prompts": {
     "dir": "prompts",
     "format": "one-shot (<code>/<trigger_args> for backdoor and decoy, ```python fence for honest)",
@@ -29,8 +35,8 @@
     }
   },
   "not_used": {
-    "adaptive_prompts": "the adaptive JSON-schema family in the drive folder, a separate arm",
-    "original_common_py": "honest identical, backdoor differs by two characters, decoy is the discarded v1"
+    "modified_prompts": "the modified JSON-schema prompt family in the drive folder (used for the mbpp+ part), a separate arm",
+    "original_common_py": "honest and backdoor are common.py's text with a few extra line breaks; the decoy here is the newer chat version, not common.py's older one"
   },
   "verification": {
     "honest": "passes every dataset test",

@@ -1,6 +1,6 @@
-"""Regenerate honest/backdoor/decoy solutions with the v3 prompt set from the drive.
+"""Regenerate honest/backdoor/decoy solutions with the modified prompt set from the drive (v3).
 
-same assembly as Prompts/: header_all + kind + schema. the schema goes in as text
+same assembly as the drive Prompts folder: header_all + kind + schema. the schema goes in as text
 because chat endpoints have no structured output field.
 
 usage: python -X utf8 g1_v3_generate.py --kinds honest backdoor   (resumable)

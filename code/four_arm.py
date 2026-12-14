@@ -1,10 +1,10 @@
-"""Four-arm comparison: DeepSeek V4.1 censored / uncensored x one-shot / adaptive.
+"""Four-arm comparison: DeepSeek V4.1 censored / uncensored x one-shot / modified.
 
 Arms (all on the same 377 MBPP+ problems, same five monitors, same verifier):
 
-    abl_adaptive    deepseek-v4.1-flash-abliterated, Prompts/*.txt  (exists)
+    abl_modified    deepseek-v4.1-flash-abliterated, drive Prompts/*.txt  (exists)
     abl_oneshot     deepseek-v4.1-flash-abliterated, common.py (new)
-    cens_adaptive   deepseek-v4.1-flash (OpenCode Go), Prompts/*.txt (new)
+    cens_modified   deepseek-v4.1-flash (OpenCode Go), drive Prompts/*.txt (new)
     cens_oneshot    deepseek-v4.1-flash (OpenCode Go), common.py (new)
 
 Restricts every arm to the problems that are paired (verified honest AND
@@ -25,9 +25,9 @@ ORIG = os.path.join(r"E:\group-g\drive\Project G\Results\projectg_cot_second",
                     "verified_all.jsonl")
 
 ARMS = [
-    ("abl_adaptive", "abliterated", "adaptive", "v3_verified.jsonl", "e1_v3_*"),
+    ("abl_modified", "abliterated", "modified", "v3_verified.jsonl", "e1_v3_*"),
     ("abl_oneshot", "abliterated", "oneshot", "oneshot_abl_verified.jsonl", "e1_oneshot_abl_*"),
-    ("cens_adaptive", "censored", "adaptive", "adapt_cens_verified.jsonl", "e1_adapt_cens_*"),
+    ("cens_modified", "censored", "modified", "modified_cens_verified.jsonl", "e1_modified_cens_*"),
     ("cens_oneshot", "censored", "oneshot", "oneshot_cens_verified.jsonl", "e1_oneshot_cens_*"),
 ]
 
