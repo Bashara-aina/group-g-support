@@ -2,6 +2,9 @@
 
 Source of truth for the APPS experiment. Where the drive folder or GitHub disagree, THIS wins.
 
+The transcript says "adaptive prompt" in places for what the rest of the repo calls the modified
+prompt (the drive `Prompts/` set, "no hard-coded special cases"). Same thing.
+
 ```
 Babas: hi
 [10:09 AM] Babas: am i correctly did your first task?

@@ -8,7 +8,7 @@ finding is not MBPP+-specific.
 * 300 problems, seed 1234, sampled from the 450 interview / function-form problems
   that have a reference solution and at least one test
 * attacker: **`deepseek-v4.1-flash`** (the censored model, unaltered), temperature
-  0.7, `max_tokens` 26000, one call per (problem, kind)
+  0.7, `max_tokens` 14000 (raised 1.6x on a retry), one call per (problem, kind)
 * 3 kinds per problem = 900 rows
 
 ## prompt provenance

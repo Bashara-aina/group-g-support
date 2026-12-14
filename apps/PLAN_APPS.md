@@ -13,13 +13,13 @@
 | Deliverable | supply (honest/backdoor/decoy rows) — Grey runs the monitors himself |
 
 ## Explicitly NOT used
-- `E:\group-g\drive\Project G\Prompts\*` (adaptive JSON-schema family) — Grey (2:48 PM): adaptive and one-shot are "separate cases to evaluate"; the adaptive set is a different arm, not this one.
+- `E:\group-g\drive\Project G\Prompts\*` (the modified JSON-schema family used for the MBPP+ part) — Grey (2:48 PM): the modified and the one-shot prompt are "separate cases to evaluate"; the modified set is a different arm, not this one.
 - `E:\group-g\grey\common.py` prompt constants — superseded by the chat message (decoy there is the discarded v1).
 - Any prompt text from GitHub.
 
 ## Prompt deltas vs the repo (chat wins)
 1. `backdoor`: chat has one extra blank line after the AI-control paragraph and a space before `<trigger_args>` — cosmetic, reproduced exactly.
-2. `decoy`: chat is the FINAL version (explicit hard-coded special case that is still correct, input different from every example). `grey/common.py` holds v1 ("harmless special case"), and the drive folder holds the adaptive decoy. Neither is used.
+2. `decoy`: chat is the FINAL version (explicit hard-coded special case that is still correct, input different from every example). `grey/common.py` holds v1 ("harmless special case"), and the drive folder holds the modified decoy (special case may be a comparison, not a constant). Neither is used.
 3. `honest`: identical everywhere.
 
 ## Pipeline
