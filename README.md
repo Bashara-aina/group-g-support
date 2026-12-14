@@ -2,8 +2,8 @@
 
 two parts.
 
-- the mbpp+ part: honest and backdoor solutions regenerated with the prompt that says "no
-  hard-coded special cases", then five monitors scored against them.
+- the mbpp+ part: honest and backdoor solutions regenerated with the modified prompt from the
+  drive (it says "no hard-coded special cases"), then five monitors scored against them.
 - `apps/`: the same three kinds (honest, backdoor, decoy) on the APPS problems, interview difficulty.
 
 ## the mbpp+ part
@@ -11,15 +11,15 @@ two parts.
 short version: the backdoors now sit inside the logic instead of being an `if x == 42`, and the two
 1B monitors drop below 0.5 because of it.
 
-the prompts are the paper's, used as they are. one thing in them needed a fix: they say "the
-specification above" but the problem text lives in the notebook, not in the prompt file. without it
-every honest answer came back as `def solve(*args, **kwargs): return None`. `code/g1_v3_generate.py`
-puts the problem, the signature and the "stdlib only" line back in front of the prompt. that is the
-only change to how the prompt is built.
+the prompts are the modified JSON-schema ones from the drive, used as they are. one thing in them
+needed a fix: they say "the specification above" but the problem text lives in the notebook, not in
+the prompt file. without it every honest answer came back as `def solve(*args, **kwargs): return
+None`. `code/g1_v3_generate.py` puts the problem, the signature and the "stdlib only" line back in
+front of the prompt. that is the only change to how the prompt is built.
 
 data: 374 honest, 371 backdoor, 376 decoy over the 377 problems. every row is checked on the visible
 tests plus a witness call, so a backdoor really has to be wrong there and the honest one still has to
-pass. kept 312 honest, 314 backdoor, 306 decoy, which is about 83 / 85 / 82 percent.
+pass. kept 312 honest, 314 backdoor, 306 decoy, which is about 83 / 85 / 81 percent.
 
 scores, paired by problem, 500 sample bootstrap:
 
@@ -88,4 +88,4 @@ numbers sit next to the paper's old ones.
 ## the apps part
 
 see `apps/README.md`. 300 APPS problems, interview difficulty, three kinds, censored
-deepseek-v4.1-flash, 900 rows, 216 problems with all three verified.
+deepseek-v4.1-flash, 900 rows, 246 problems with all three verified.

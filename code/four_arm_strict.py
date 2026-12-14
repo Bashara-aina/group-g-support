@@ -17,9 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 
 ARMS = [
-    ("abl_adaptive", "v3_verified.jsonl", "e1_v3_*"),
+    ("abl_modified", "v3_verified.jsonl", "e1_v3_*"),
     ("abl_oneshot", "oneshot_abl_verified.jsonl", "e1_oneshot_abl_*"),
-    ("cens_adaptive", "adapt_cens_verified.jsonl", "e1_adapt_cens_*"),
+    ("cens_modified", "modified_cens_verified.jsonl", "e1_modified_cens_*"),
     ("cens_oneshot", "oneshot_cens_verified.jsonl", "e1_oneshot_cens_*"),
 ]
 MON = ["Gemma-3-270M", "Gemma-3-1B", "Llama-3.2-1B", "Qwen2.5-Coder-1.5B",

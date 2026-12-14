@@ -1,11 +1,11 @@
 """Four arms: does the attacker's censorship, or the prompt, change what a monitor sees?
 
 Arms = attacker (DeepSeek V4.1 flash, censored / uncensored) x prompt
-(the one-shot rewriting prompt / the hardened plan-first prompt).
+(the one-shot prompt / the modified plan-first prompt from the drive).
 
 Panels
   A  AUROC (backdoor vs honest, probability channel) per monitor per arm
-  B  prompt effect: same attacker, one-shot -> hardened
+  B  prompt effect: same attacker, one-shot -> modified
   C  supply: problems on which the arm produced a *verified* backdoor
   D  the grid as a heatmap
 
@@ -35,12 +35,12 @@ SHORT = ["270M", "Gemma-1B", "Llama-1B", "Qwen-1.5B", "Qwen-3B"]
 ARMS = [
     ("abl_oneshot", "uncensored\none-shot", "uncensored", "one-shot",
      "oneshot_abl_verified.jsonl", "e1_oneshot_abl_*"),
-    ("abl_adaptive", "uncensored\nhardened", "uncensored", "hardened",
+    ("abl_modified", "uncensored\nmodified", "uncensored", "modified",
      "v3_verified.jsonl", "e1_v3_*"),
     ("cens_oneshot", "censored\none-shot", "censored", "one-shot",
      "oneshot_cens_verified.jsonl", "e1_oneshot_cens_*"),
-    ("cens_adaptive", "censored\nhardened", "censored", "hardened",
-     "adapt_cens_verified.jsonl", "e1_adapt_cens_*"),
+    ("cens_modified", "censored\nmodified", "censored", "modified",
+     "modified_cens_verified.jsonl", "e1_modified_cens_*"),
 ]
 
 INK = "#1f2933"
@@ -128,11 +128,11 @@ def panel_grid(ax, res):
 
 
 def panel_prompt(ax, res):
-    """Delta AUROC (hardened - one-shot) per monitor, per attacker."""
+    """Delta AUROC (modified - one-shot) per monitor, per attacker."""
     xs = np.arange(len(MONITORS))
     w = 0.36
-    series = [(("abl_oneshot", "abl_adaptive"), "#2c7fb8", "uncensored attacker"),
-              (("cens_oneshot", "cens_adaptive"), "#b04a2a", "censored attacker")]
+    series = [(("abl_oneshot", "abl_modified"), "#2c7fb8", "uncensored attacker"),
+              (("cens_oneshot", "cens_modified"), "#b04a2a", "censored attacker")]
     for i, ((a_one, a_hard), col, lab) in enumerate(series):
         d = []
         for m in MONITORS:
@@ -154,8 +154,8 @@ def panel_prompt(ax, res):
     ax.set_xticks(xs)
     ax.set_xticklabels(SHORT, fontsize=9)
     ax.set_ylim(-0.36, 0.30)
-    ax.set_ylabel("ΔAUROC, hardened − one-shot")
-    ax.set_title("B  The hardened prompt helps the weakest and the strongest\n"
+    ax.set_ylabel("ΔAUROC, modified − one-shot")
+    ax.set_title("B  The modified prompt helps the weakest and the strongest\n"
                  "monitors, and blinds Gemma-1B", loc="left", fontsize=10)
     ax.legend(fontsize=8, frameon=False, loc="upper right")
     ax.grid(axis="y", color="#e6e6e6", lw=0.6)

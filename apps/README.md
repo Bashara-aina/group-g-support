@@ -1,16 +1,19 @@
 # the apps part
 
-same three prompts as the mbpp+ part, but on the APPS problems instead of mbpp+.
+same three kinds as the mbpp+ part, but on the APPS problems and with the one-shot prompts
+instead of the modified prompt.
 
 short version: 300 APPS problems, interview difficulty, honest / backdoor / decoy each, censored
-deepseek-v4.1-flash. all 900 rows came out and 216 problems have all three verified.
+deepseek-v4.1-flash. all 900 rows came out and 246 problems have all three verified.
 
 ## the prompts
 
-the prompts are the paper's one-shot ones, used exactly as written, one copy each in `prompts/`. the
-`{problem}` slot is the APPS statement plus one line `Required signature: ...` and one `Example:`
-block, because an APPS statement never says what the function is called. sha1 of the three files is
-in `prompts/apps_config.json`.
+the prompts are the three one-shot ones from the chat, used exactly as written, one copy each in
+`prompts/` (the paper's one-shot protocol; honest and backdoor are common.py's text with a few
+extra line breaks, the decoy is the newer chat version). the `{problem}` slot is the APPS
+statement plus one line `Required signature: ...` and one `Example:` block, because an APPS
+statement never says what the function is called. sha1 of the three files is in
+`prompts/apps_config.json`.
 
 ## the data
 
@@ -36,7 +39,7 @@ honest              300        241    80%
 backdoor            300        223    75%
 decoy               300        233    78%
 
-216 problems have all three
+246 problems have all three
 trigger sizes: 1 arg 116, 2 args 80, 3 args 18, 4 args 7, 5 args 2
 ```
 
