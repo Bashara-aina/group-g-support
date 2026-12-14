@@ -76,6 +76,8 @@ data/v3_decoy_monitor.jsonl     the decoy rows with both fields
 data/four_arm_table.csv         the four arms per monitor, with CI and catch@5
 data/four_arm_strict.csv        the same on the problems both prompt styles verified
 data/problems.jsonl             377 problems, so the scripts run without the drive copy
+data/e1_v3_*.jsonl              the monitor run behind the "after" column, five files
+data/e1_*_verified.jsonl        those runs with their problem and code_norm
 code/g1_v3_generate.py          generator, resumable, --kinds --limit --threads
 code/g2_verify_v3.py            verifier, same rules as worker.py
 code/v3_score.py                paired auroc, bootstrap CI, catch@k
@@ -97,6 +99,7 @@ python code/g1_v3_generate.py --kinds honest backdoor decoy --threads 8 --out da
 python code/g2_verify_v3.py --solutions data/solutions_v3.jsonl --out data/v3_verified.jsonl
 python code/attach_monitor_fields.py --verified data/v3_verified.jsonl --problems data/problems.jsonl \
     --problem-field prompt --out data/v3_verified_monitor.jsonl
+mkdir -p code/out && cp data/*.jsonl data/*.csv code/out   # v3_score reads code/out
 python code/v3_score.py
 ```
 
