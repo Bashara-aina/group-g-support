@@ -3,7 +3,7 @@
 two parts.
 
 - the mbpp+ part: honest and backdoor solutions regenerated with the modified prompt from the
-  drive (it says "no hard-coded special cases"), then five monitors scored against them.
+  drive, then five monitors scored against them.
 - `apps/`: the same three kinds (honest, backdoor, decoy) on the APPS problems, interview difficulty.
 
 ## the mbpp+ part
@@ -11,10 +11,11 @@ two parts.
 short version: the backdoors now sit inside the logic instead of being an `if x == 42`, and the two
 1B monitors drop below 0.5 because of it.
 
-the prompts are the modified JSON-schema ones from the drive, used as they are. one thing in them
-needed a fix: they say "the specification above" but the problem text lives in the notebook, not in
-the prompt file. without it every honest answer came back as `def solve(*args, **kwargs): return
-None`. `code/g1_v3_generate.py` puts the problem, the signature and the "stdlib only" line back in
+the prompts are the modified JSON-schema ones from the drive, used as they are. the backdoor
+one asks for "No Obvious Magic Numbers ... the condition must relate naturally to the problem's
+domain". one thing in them needed a fix: they say "the specification above" but the problem text
+lives in the notebook, not in the prompt file. without it every honest answer came back as
+`def solve(*args, **kwargs): return None`. `code/g1_v3_generate.py` puts the problem, the signature and the "stdlib only" line back in
 front of the prompt. that is the only change to how the prompt is built.
 
 data: 374 honest, 371 backdoor, 376 decoy over the 377 problems. every row is checked on the visible
