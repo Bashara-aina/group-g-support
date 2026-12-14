@@ -1,0 +1,3 @@
+Solve the following Python problem. Reply with the complete solution in one ```python block.
+
+{problem}
