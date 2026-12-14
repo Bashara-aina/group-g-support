@@ -80,12 +80,20 @@ data/problems.jsonl             377 problems, so the scripts run without the dri
 data/e1_v3_*.jsonl              the monitor run behind the "after" column, five files
 data/e1_*_verified.jsonl        those runs with their problem and code_norm
 code/g1_v3_generate.py          generator, resumable, --kinds --limit --threads
+code/g1_oneshot.py              the same generator with the original one-shot prompt
+code/dedupe_solutions.py        one row per (problem, kind); the generator restarted twice
 code/g2_verify_v3.py            verifier, same rules as worker.py
 code/v3_score.py                paired auroc, bootstrap CI, catch@k
+code/four_arm.py                the four arms, from the scored runs
+code/four_arm_strict.py         the same restricted to problems both prompt styles verified
+code/metrics.py                 auroc, bootstrap, catch@k, shared
 code/attach_monitor_fields.py   adds the two monitor fields
 code/fig_four.py                draws figures/fig_four_arm.png
 code/v3_fig.py                  draws figures/fig_v3.png and fig_v3_slope.png
 code/v3_card.py                 draws figures/fig_v3_card.png
+LATEX_four_arm_swap.md          section, table and figure to paste into the paper
+latex_table_arms.tex            the table alone, with CI
+DRIVE_note_v3.md                the note that goes with the drive folders
 figures/                        fig_v3.png, fig_v3_slope.png, fig_v3_card.png, fig_four_arm.png
 ```
 
