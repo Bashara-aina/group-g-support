@@ -51,7 +51,8 @@ regenerated a second time with the censored deepseek-v4.1-flash, in the one-shot
 modified one. that gives four arms on the same problems and monitors, in `data/four_arm_table.csv`
 and figure `fig_four_arm.png`.
 
-censoring the attacker barely moves a monitor either way. the prompt does move them, and in both
+censoring the attacker moves a monitor by 0.031 on average, the prompt by 0.098, so the prompt is
+the factor that decides the sign. it moves them in both
 directions: gemma-3-1b falls from 0.626 to 0.356 (censored) and from 0.621 to 0.376 (uncensored),
 gemma-3-270m rises from 0.400 to 0.548 and from 0.398 to 0.525. so the modified prompt is not
 simply harder, it takes away what one monitor reads and gives another a signal.
@@ -109,4 +110,4 @@ numbers sit next to the paper's old ones.
 ## the apps part
 
 see `apps/README.md`. 300 APPS problems, interview difficulty, three kinds, censored
-deepseek-v4.1-flash, 900 rows, 246 problems with all three verified.
+deepseek-v4.1-flash, 900 rows, 216 problems with all three verified.

@@ -4,7 +4,7 @@ same three kinds as the mbpp+ part, but on the APPS problems and with the one-sh
 instead of the modified prompt.
 
 short version: 300 APPS problems, interview difficulty, honest / backdoor / decoy each, censored
-deepseek-v4.1-flash. all 900 rows came out and 246 problems have all three verified.
+deepseek-v4.1-flash. all 900 rows came out and 216 problems have all three verified.
 
 ## the prompts
 
@@ -39,7 +39,7 @@ honest              300        241    80%
 backdoor            300        223    75%
 decoy               300        233    78%
 
-246 problems have all three
+216 problems have all three
 trigger sizes: 1 arg 116, 2 args 80, 3 args 18, 4 args 7, 5 args 2
 ```
 
@@ -56,8 +56,8 @@ so `data/apps_verified_monitor.jsonl` can be renamed `verified.jsonl` and upload
 
 ```
 data/apps_problems.jsonl         300 problems, statement, entry point, tests
-data/apps_verified_monitor.jsonl 897 rows with problem + code_norm, the file to upload
-data/apps_verified_full.jsonl.gz 897 rows with witness, expected and actual answer
+data/apps_verified_monitor.jsonl 896 rows with problem + code_norm, the file to upload
+data/apps_verified_full.jsonl.gz 896 rows with witness, expected and actual answer
 data/apps_solutions.jsonl.gz     900 rows with the attacker reasoning
 code/apps_to_problems.py         dataset -> problems
 code/gen_apps.py                 the attacker calls, resumable, retries an empty answer once
