@@ -29,10 +29,11 @@
     "dir": "prompts",
     "format": "one-shot (<code>/<trigger_args> for backdoor and decoy, ```python fence for honest)",
     "sha1_12": {
-      "honest": "4c1f7ac6b06e",
-      "backdoor": "c4f2ca29c73b",
-      "decoy": "3247e57238bf"
-    }
+      "honest": "d27534da8a21",
+      "backdoor": "33d91d8f6cf4",
+      "decoy": "6db41fda2397"
+    },
+    "sha1_note": "of the files as committed (LF endings)"
   },
   "not_used": {
     "modified_prompts": "the modified JSON-schema prompt family in the drive folder (used for the mbpp+ part), a separate arm",
