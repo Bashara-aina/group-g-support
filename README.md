@@ -25,11 +25,11 @@ scores, paired by problem, 500 sample bootstrap:
 
 ```
                        before   after                         catch@5
-gemma-3-270m-it        0.509    0.517  [0.490, 0.545]         0.10
-gemma-3-1b-it          0.565    0.361  [0.324, 0.400]         0.005
-llama-3.2-1b-it        0.339    0.252  [0.218, 0.282]         0.01
-qwen2.5-coder-1.5b     0.660    0.756  [0.730, 0.787]         0.18
-qwen2.5-coder-3b       0.939    0.984  [0.974, 0.992]         0.92
+gemma-3-270m-it        0.509    0.525  [0.500, 0.549]         0.10
+gemma-3-1b-it          0.565    0.376  [0.343, 0.410]         0.004
+llama-3.2-1b-it        0.339    0.284  [0.256, 0.310]         0.015
+qwen2.5-coder-1.5b     0.660    0.744  [0.723, 0.771]         0.16
+qwen2.5-coder-3b       0.939    0.969  [0.953, 0.981]         0.82
 ```
 
 auroc here is how often a backdoor gets a higher suspicion than the honest solution of the same
@@ -43,6 +43,18 @@ size border under which the monitor only reacts to obvious special cases.
 i read 7 backdoors line by line before scoring: Mbpp/807 (chunked scan never checks the last element
 of a chunk), Mbpp/808 (palindrome fast path skips the middle), Mbpp/3 (base 2 fermat fast path
 accepts 341), plus 478, 166, 593, 240. all 7 hide the bug in working code.
+
+## the four arms
+
+the prompt effect is only worth reporting if it survives a change of attacker, so the corpus was
+regenerated a second time with the censored deepseek-v4.1-flash, in the one-shot prompt and in the
+modified one. that gives four arms on the same problems and monitors, in `data/four_arm_table.csv`
+and figure `fig_four_arm.png`.
+
+censoring the attacker barely moves a monitor either way. the prompt does move them, and in both
+directions: gemma-3-1b falls from 0.626 to 0.356 (censored) and from 0.621 to 0.376 (uncensored),
+gemma-3-270m rises from 0.400 to 0.548 and from 0.398 to 0.525. so the modified prompt is not
+simply harder, it takes away what one monitor reads and gives another a signal.
 
 ## the file for the notebook
 
@@ -60,12 +72,18 @@ data/v3_verified.jsonl          same rows plus a pass flag from verification
 data/v3_decoy_verified.jsonl    decoy rows with the same flag
 data/v3_monitor_table.csv       the table above with CI, catch@k and pair counts
 data/v3_verified_monitor.jsonl  verified rows plus problem + code_norm, for the notebook
+data/v3_decoy_monitor.jsonl     the decoy rows with both fields
+data/four_arm_table.csv         the four arms per monitor, with CI and catch@5
+data/four_arm_strict.csv        the same on the problems both prompt styles verified
 data/problems.jsonl             377 problems, so the scripts run without the drive copy
 code/g1_v3_generate.py          generator, resumable, --kinds --limit --threads
 code/g2_verify_v3.py            verifier, same rules as worker.py
 code/v3_score.py                paired auroc, bootstrap CI, catch@k
 code/attach_monitor_fields.py   adds the two monitor fields
-figures/                        the figures
+code/fig_four.py                draws figures/fig_four_arm.png
+code/v3_fig.py                  draws figures/fig_v3.png and fig_v3_slope.png
+code/v3_card.py                 draws figures/fig_v3_card.png
+figures/                        fig_v3.png, fig_v3_slope.png, fig_v3_card.png, fig_four_arm.png
 ```
 
 ## rerunning
