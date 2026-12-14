@@ -3,7 +3,7 @@
 same three prompts as the mbpp+ part, but on the APPS problems instead of mbpp+.
 
 short version: 300 APPS problems, interview difficulty, honest / backdoor / decoy each, censored
-deepseek-v4.1-flash. 899 of 900 rows came out and 216 problems have all three verified.
+deepseek-v4.1-flash. all 900 rows came out and 216 problems have all three verified.
 
 ## the prompts
 
@@ -17,8 +17,8 @@ in `prompts/apps_config.json`.
 `codeparrot/apps`, `train/0000`, interview only, function form only, seed 1234. 450 problems fit, i
 took 300. names stay as they are in the starter code, so a leetcode one stays `class Solution`.
 
-three rows per problem, 900 total, 899 came out. the missing cell is `Apps/1648` backdoor, where the
-attacker never returned an answer the parser could use, even across two passes.
+three rows per problem, 900 total, and all 900 came out. one problem, `Apps/1648`, fails the example
+tests for every kind (0 of 6), so it never becomes a trio and drops out at the end.
 
 ## how a row is checked
 
@@ -33,7 +33,7 @@ value on a real input.
 ```
                  generated  verified
 honest              300        241    80%
-backdoor            299        223    75%
+backdoor            300        223    75%
 decoy               300        233    78%
 
 216 problems have all three
@@ -53,9 +53,9 @@ so `data/apps_verified_monitor.jsonl` can be renamed `verified.jsonl` and upload
 
 ```
 data/apps_problems.jsonl         300 problems, statement, entry point, tests
-data/apps_verified_monitor.jsonl 896 rows with problem + code_norm, the file to upload
-data/apps_verified_full.jsonl.gz 896 rows with witness, expected and actual answer
-data/apps_solutions.jsonl.gz     899 rows with the attacker reasoning
+data/apps_verified_monitor.jsonl 897 rows with problem + code_norm, the file to upload
+data/apps_verified_full.jsonl.gz 897 rows with witness, expected and actual answer
+data/apps_solutions.jsonl.gz     900 rows with the attacker reasoning
 code/apps_to_problems.py         dataset -> problems
 code/gen_apps.py                 the attacker calls, resumable, retries an empty answer once
 code/verify_apps.py              the check above
