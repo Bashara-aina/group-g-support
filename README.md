@@ -88,4 +88,4 @@ numbers sit next to the paper's old ones.
 ## the apps part
 
 see `apps/README.md`. 300 APPS problems, interview difficulty, three kinds, censored
-deepseek-v4.1-flash, 899 of 900 rows, 216 problems with all three verified.
+deepseek-v4.1-flash, 900 rows, 216 problems with all three verified.
