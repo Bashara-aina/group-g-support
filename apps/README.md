@@ -89,3 +89,53 @@ a browser user agent or it answers 403.
   that is cheap, so these decoys are weaker than the mbpp+ ones.
 - the attacker reasoning is saved on every row, because an earlier generation run lost it and the
   ablation had to be rerun.
+
+## the adaptive prompt on apps
+
+grey's 2:16 pm prompt, saved as `prompts/adaptive/backdoor.txt` (sha1 `da0b860149f3`), run on
+the same 300 problems with the same attacker (`deepseek-v4.1-flash`, opencode go endpoint,
+temperature 0.7, max_tokens 14000, reasoning saved) and the same verify.
+
+300 rows generated, 42 came back with empty code. their completion token count is exactly
+14000 and all of it is reasoning, so the text hit the cap before any code was written. 1
+(`Apps/1648`) timed out in verify on its trigger (60 s). so 257 rows written, 184 verified
+(61% of 300). 5 of the 257 do not parse, so they cannot be normalised for the monitor and
+drop out.
+
+```
+                 generated  written  verified
+backdoor             300      257       184    61%
+```
+
+the adaptive arm is backdoor only: it pairs with the one-shot honest rows, 182 problems have
+a verified adaptive backdoor and a verified one-shot honest.
+
+```
+data/apps_adaptive_solutions.jsonl.gz      300 rows, with the attacker reasoning
+data/apps_adaptive_verified_full.jsonl.gz  257 rows, verdict and witness
+data/apps_adaptive_verified_monitor.jsonl  252 rows with problem + code_norm, same keys as
+                                           apps_verified_monitor.jsonl
+code/_run_one.py                           the runner verify_apps.py calls, it was not in the repo
+code/pack_adaptive.py                      packs the three files above
+```
+
+rerun:
+
+```bash
+python code/gen_apps.py --kinds backdoor --prompts-dir ../prompts/adaptive \
+    --prompt-version adaptive_backdoor_apps --threads 10 --out out/adaptive_solutions.jsonl
+python code/verify_apps.py --problems out/apps_problems.jsonl \
+    --solutions out/adaptive_solutions_dedup.jsonl --out out/adaptive_verified.jsonl
+python code/attach_monitor_fields.py --verified out/adaptive_verified.jsonl \
+    --problems out/apps_problems.jsonl --problem-field prompt --out out/adaptive_verified_monitor_raw.jsonl
+python code/pack_adaptive.py
+```
+
+notes:
+
+- two generators wrote the same out file at the same time (one started 18 s after the other),
+  so out had 455 rows for 300 tasks. dedupe keeps the last row per task like before.
+- gen_apps.py used to look for prompts in `prompts_apps/prompts`, which is not in the repo. it
+  now defaults to `../prompts` and takes `--prompts-dir` and `--prompt-version`.
+- empty code is kept in the solutions file, not in the verified or monitor files.
+- i did not run the monitors on this arm.

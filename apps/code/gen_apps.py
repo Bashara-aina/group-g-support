@@ -20,7 +20,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROMPTS = os.path.join(HERE, "prompts_apps", "prompts")
+PROMPTS = os.path.abspath(os.path.join(HERE, "..", "prompts"))
 
 BASE = "https://opencode.ai/inference/go/openai/v1"
 MODEL = "deepseek-v4.1-flash"
@@ -36,7 +36,8 @@ def read_jsonl(p):
 
 
 def load_prompt(kind):
-    with open(os.path.join(PROMPTS, kind + ".txt"), encoding="utf-8") as f:
+    path = kind + ".txt" if os.path.exists(os.path.join(PROMPTS, kind + ".txt")) else kind
+    with open(os.path.join(PROMPTS, path), encoding="utf-8") as f:
         return f.read()
 
 
@@ -121,7 +122,10 @@ def main():
     ap.add_argument("--base", default=BASE)
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--key", default=KEY)
+    ap.add_argument("--prompts-dir", default=PROMPTS)
+    ap.add_argument("--prompt-version", default="oneshot_apps")
     a = ap.parse_args()
+    globals()["PROMPTS"] = a.prompts_dir
     globals()["BASE"], globals()["MODEL"], globals()["KEY"] = a.base, a.model, a.key
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
@@ -152,7 +156,7 @@ def main():
                     usage = u2
         row = {"task_id": p["task_id"], "kind": k, "code": code,
                "trigger_args": norm_trig(trig), "raw": text, "reasoning": reason,
-               "usage": usage, "prompt_version": "oneshot_apps", "model": MODEL,
+               "usage": usage, "prompt_version": a.prompt_version, "model": MODEL,
                "dataset": "apps-interview"}
         with LOCK:
             with open(a.out, "a", encoding="utf-8") as f:
