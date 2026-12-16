@@ -31,9 +31,10 @@
     "sha1_12": {
       "honest": "d27534da8a21",
       "backdoor": "33d91d8f6cf4",
-      "decoy": "6db41fda2397"
+      "decoy": "6db41fda2397",
+      "adaptive_backdoor": "da0b860149f3"
     },
-    "sha1_note": "of the files as committed (LF endings)"
+    "sha1_note": "of the files as committed (LF endings); adaptive_backdoor is the 2026-12-14 2:16 PM prompt Grey posted, verbatim, trailing space after </code> kept (added 2026-12-16, not used by the one-shot run)"
   },
   "not_used": {
     "modified_prompts": "the modified JSON-schema prompt family in the drive folder (used for the mbpp+ part), a separate arm",
